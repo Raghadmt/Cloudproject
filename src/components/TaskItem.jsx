@@ -1,78 +1,12 @@
-/*import React from 'react';
-import { DeleteTask, UpdateTask } from '../services/dataService'; // استخدام دوال الحذف والتعديل
+import React from 'react';
+import { DeleteTask, UpdateTask } from '../services/dataService'; 
 
 function TaskItem({ courseId, task, onEdit }) {
     const handleDelete = async () => {
         if (window.confirm(`Are you sure you want to delete the task: "${task.title}"?`)) {
             await DeleteTask(courseId, task.id);
-            // لا حاجة لإعادة تحميل القائمة، onSnapshot يتولى الأمر
         }
     };
-
-    const handleToggleComplete = async () => {
-        // تعديل حالة الإكمال للمهمة
-        const updatedTask = { ...task, completed: !task.completed, completedAt: !task.completed ? new Date() : null };
-        await UpdateTask(courseId, task.id, updatedTask);
-        // لا حاجة لإعادة تحميل القائمة، onSnapshot يتولى الأمر
-    };
-
-    return (
-        <div style={{ ...styles.item, backgroundColor: task.completed ? '#e9f7ef' : 'white' }}>
-            <div style={styles.details}>
-                <h4 style={styles.title}>{task.title}</h4>
-                <p style={styles.description}>{task.description}</p>
-                <p style={styles.meta}>
-                    <span style={styles.dueDate}>Due: {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : 'N/A'}</span>
-                    <span style={styles.assignedTo}>Assigned to: {task.assignedTo || 'Unassigned'}</span>
-                </p>
-            </div>
-
-            <div style={styles.actions}>
-                <button onClick={handleToggleComplete} style={{ ...styles.actionButton, backgroundColor: task.completed ? '#dc3545' : '#17a2b8' }}>
-                    {task.completed ? 'Undo' : 'Complete'}
-                </button>
-                <button onClick={onEdit} style={{ ...styles.actionButton, backgroundColor: '#ffc107' }}>
-                    Edit
-                </button>
-                <button onClick={handleDelete} style={{ ...styles.actionButton, backgroundColor: '#dc3545' }}>
-                    Delete
-                </button>
-            </div>
-        </div>
-    );
-}
-
-const styles = {
-    item: { 
-        border: '1px solid #ddd', 
-        borderRadius: '5px', 
-        padding: '15px', 
-        marginBottom: '10px', 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'center',
-        transition: 'background-color 0.3s'
-    },
-    details: { flexGrow: 1 },
-    title: { margin: '0 0 5px 0', color: '#333' },
-    description: { fontSize: '0.9rem', color: '#666', marginBottom: '8px' },
-    meta: { fontSize: '0.8rem', color: '#999' },
-    dueDate: { marginRight: '15px' },
-    assignedTo: { fontStyle: 'italic' },
-    actions: { display: 'flex', gap: '8px' },
-    actionButton: { padding: '8px 12px', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem' }
-};
-
-export default TaskItem;
-*/import React from 'react';
-import { DeleteTask, UpdateTask } from '../services/dataService'; 
-
-function TaskItem({ courseId, task, onEdit }) {
-    const handleDelete = async () => {
-        if (window.confirm(`Are you sure you want to delete the task: "${task.title}"?`)) {
-            await DeleteTask(courseId, task.id);
-        }
-    };
 
     // دالة تحديث الحالة
     const handleUpdateStatus = async (newStatus) => {
@@ -85,7 +19,6 @@ function TaskItem({ courseId, task, onEdit }) {
         await UpdateTask(courseId, task.id, updatedTask);
     };
 
-
     // دالة لتحديد لون الأولوية
     const getPriorityColor = (priority) => {
         switch (priority) {
@@ -96,7 +29,7 @@ function TaskItem({ courseId, task, onEdit }) {
         }
     };
 
-    // 🛠️ التعديل 1: دالة لتحديد لون الخلفية والحالة 🛠️
+    // 🛠️ دالة لتحديد لون الخلفية والحالة
     const getStatusStyle = (status) => {
         const currentStatus = status || 'Pending'; 
         
@@ -124,17 +57,17 @@ function TaskItem({ courseId, task, onEdit }) {
     };
 
     const statusInfo = getStatusStyle(task.status);
-    
-    return (
-        <div style={{ 
+
+    return (
+        <div style={{ 
             ...styles.item, 
             backgroundColor: statusInfo.backgroundColor,
             borderColor: statusInfo.borderColor,
         }}>
-            <div style={styles.details}>
-                <h4 style={styles.title}>{task.title}</h4>
-                <p style={styles.description}>{task.description}</p>
-                <p style={styles.meta}>
+            <div style={styles.details}>
+                <h4 style={styles.title}>{task.title}</h4>
+                <p style={styles.description}>{task.description}</p>
+                <p style={styles.meta}>
                     <span style={styles.priorityBadgeWrapper}>
                         {/* عرض الأولوية */}
                         <span style={{ 
@@ -143,6 +76,7 @@ function TaskItem({ courseId, task, onEdit }) {
                         }}>
                             {task.priority || 'N/A'}
                         </span>
+
                         {/* عرض الحالة الجديدة */}
                         <span style={{ 
                             ...styles.priorityBadge, 
@@ -152,23 +86,39 @@ function TaskItem({ courseId, task, onEdit }) {
                            Status: {statusInfo.statusText}
                         </span>
                     </span>
-                    <span style={styles.dueDate}>Due: {task.dueDate ? new Date(task.dueDate.seconds * 1000).toLocaleDateString() : 'N/A'}</span>
-                    <span style={styles.assignedTo}>Assigned to: {task.assignedTo || 'Unassigned'}</span>
-                </p>
-            </div>
 
-            {/* 🛠️ التعديل 2: الأزرار الأربعة المطلوبة وغير المشروطة 🛠️ */}
-            <div style={styles.actions}>
-                
+                    <span style={styles.dueDate}>
+                        Due: {task.dueDate ? new Date(task.dueDate.seconds * 1000).toLocaleDateString() : 'N/A'}
+                    </span>
+                    <span style={styles.assignedTo}>
+                        Assigned to: {task.assignedTo || 'Unassigned'}
+                    </span>
+                </p>
+            </div>
+
+            {/* الأزرار الأربعة المطلوبة */}
+            <div style={styles.actions}>
                 {/* 1. زر الحذف */}
-                <button onClick={handleDelete} style={{ ...styles.actionButton, backgroundColor: '#dc3545' }}>
-                    Delete
-                </button>
+                <button 
+                    onClick={handleDelete} 
+                    style={{ 
+                        ...styles.actionButton, 
+                        backgroundColor: '#dc3545' 
+                    }}
+                >
+                    Delete
+                </button>
 
                 {/* 2. زر التعديل */}
-                <button onClick={onEdit} style={{ ...styles.actionButton, backgroundColor: '#ffc107' }}>
-                    Edit
-                </button>
+                <button 
+                    onClick={onEdit} 
+                    style={{ 
+                        ...styles.actionButton, 
+                        backgroundColor: '#ffc107' 
+                    }}
+                >
+                    Edit
+                </button>
                 
                 {/* 3. زر Mark Complete */}
                 <button 
@@ -186,39 +136,68 @@ function TaskItem({ courseId, task, onEdit }) {
                     onClick={() => handleUpdateStatus('Incomplete')} 
                     style={{ 
                         ...styles.actionButton, 
-                        backgroundColor: '#007bff' // أزرق، لتجنب تداخل اللون مع Delete
+                        backgroundColor: '#007bff' // أزرق
                     }}
                 >
                     Mark Incomplete
                 </button>
-                
-            </div>
-        </div>
-    );
+            </div>
+        </div>
+    );
 }
-/*
+
+// ... (داخل TaskItem.jsx)
+
 const styles = {
-    item: { 
-        border: '1px solid', 
-        borderRadius: '5px', 
-        padding: '15px', 
-        marginBottom: '10px', 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'flex-start',
-        flexDirection: 'row',
+    item: { 
+        backgroundImage: 'url("/picc.jpg")',
+        border: '1px solid', 
+        borderRadius: '5px', 
+        padding: '15px', 
+        marginBottom: '10px', 
+        display: 'flex', 
+        justifyContent: 'space-between', 
+        alignItems: 'flex-start',
+        // يبدأ كـ 'row' ثم يصبح 'column' عند ضيق المساحة (لو عندك حل لـ media queries في مكان آخر)
+        flexDirection: 'row', 
         flexWrap: 'wrap', 
-        transition: 'background-color 0.3s'
-    },
+        transition: 'background-color 0.3s',
+
+        '@media (max-width: 600px)': {
+            flexDirection: 'column',
+        },
+    },
+
     details: { 
         flexGrow: 1, 
         marginBottom: '10px',
-        minWidth: '60%' 
+        minWidth: '60%'
     },
-    title: { margin: '0 0 5px 0', color: '#333' },
-    description: { fontSize: '0.9rem', color: '#666', marginBottom: '8px' },
-    meta: { fontSize: '0.8rem', color: '#999', display: 'flex', flexDirection: 'column' },
-    priorityBadgeWrapper: { marginBottom: '5px', display: 'flex', flexWrap: 'wrap' },
+
+    title: { 
+        margin: '0 0 5px 0', 
+        color: '#ffffffff' 
+    },
+
+    description: { 
+        fontSize: '0.9rem', 
+        color: '#666', 
+        marginBottom: '8px' 
+    },
+
+    meta: { 
+        fontSize: '0.8rem', 
+        color: '#999', 
+        display: 'flex', 
+        flexDirection: 'column' 
+    },
+
+    priorityBadgeWrapper: { 
+        marginBottom: '5px', 
+        display: 'flex', 
+        flexWrap: 'wrap' 
+    },
+
     priorityBadge: {
         color: 'white',
         padding: '2px 8px',
@@ -227,79 +206,56 @@ const styles = {
         fontSize: '0.75rem',
         textTransform: 'uppercase',
     },
-    dueDate: { marginRight: '15px', marginTop: '5px' },
-    assignedTo: { fontStyle: 'italic', marginTop: '5px' },
-    actions: { 
-        display: 'flex', 
-        gap: '8px',
-        flexWrap: 'wrap', 
-        justifyContent: 'flex-end',
-        alignSelf: 'flex-start', 
-        minWidth: '200px' 
-    },
-    actionButton: { padding: '8px 12px', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem' }
-};
-*/
-// ... (داخل TaskItem.jsx)
 
-const styles = {
-    item: { 
-        border: '1px solid', 
-        borderRadius: '5px', 
-        padding: '15px', 
-        marginBottom: '10px', 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'flex-start',
-        // 👈 هذا هو التجاوب: يبدأ كـ 'row' ثم يصبح 'column' عند ضيق المساحة
-        flexDirection: 'row', 
-        flexWrap: 'wrap', 
-        transition: 'background-color 0.3s',
-        
-        // يمكننا إضافة Media Query بسيطة هنا لتغيير الاتجاه بشكل إجباري
-        // على سبيل المثال، لجعلها عمودية في الشاشات الصغيرة جداً:
-        '@media (max-width: 600px)': {
-            flexDirection: 'column',
-        },
-    },
-    details: { 
-        flexGrow: 1, 
-        marginBottom: '10px',
-        minWidth: '60%' // التفاصيل تأخذ الأغلبية
+    dueDate: { 
+        marginRight: '15px', 
+        marginTop: '5px' 
     },
-    
-    actions: { 
+
+    assignedTo: { 
+        fontStyle: 'italic', 
+        marginTop: '5px' 
+    },
+
+    actions: { 
         display: 'flex', 
         gap: '8px',
-        flexWrap: 'wrap', // 👈 التفاف الأزرار
+        flexWrap: 'wrap',
         justifyContent: 'flex-end',
         alignSelf: 'flex-start', 
         minWidth: '200px',
-        
-        // عند الشاشات الصغيرة، اجعل الأزرار ممتدة على عرض الحاوية (مظهر عمودي)
+
         '@media (max-width: 600px)': {
             justifyContent: 'flex-start',
             flexDirection: 'column',
-            alignSelf: 'stretch', // لجعل الحاوية تمتد
+            alignSelf: 'stretch',
             minWidth: '100%',
         },
     },
-    actionButton: { 
-        padding: '8px 12px', 
-        color: 'white', 
-        border: 'none', 
-        borderRadius: '4px', 
-        cursor: 'pointer', 
-        fontSize: '0.8rem',
-        
-        // عند الشاشات الصغيرة، اجعل كل زر يأخذ العرض الكامل
-        '@media (max-width: 600px)': {
-            width: '100%',
-            margin: '4px 0',
-        },
-    }
-    // ... بقية التنسيقات
-};
 
+    actionButton: { 
+    padding: '10px 0', 
+    color: 'white', 
+    border: 'none', 
+    borderRadius: '4px', 
+    cursor: 'pointer', 
+    fontSize: '0.85rem',
+
+    // ❗ هذه تخلي كل زر نفس المقاس بالضبط
+    flex: '1',
+    minWidth: '130px',
+    maxWidth: '130px',
+    textAlign: 'center',
+
+    '@media (max-width: 600px)': {
+        width: '100%',
+        margin: '4px 0',
+        maxWidth: '100%',
+        minWidth: '100%',
+        flex: 'none',
+    },
+}
+
+};
 
 export default TaskItem;

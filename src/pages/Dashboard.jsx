@@ -16,9 +16,9 @@ function Dashboard() {
     const navigate = useNavigate();
 
     const handleLogout = async () => {
-        await logout(); // تسجيل الخروج من Firebase
-        navigate('/login'); // التوجيه لصفحة الدخول
-    };
+        await logout(); // تسجيل الخروج من Firebase
+        navigate('/login'); // التوجيه لصفحة الدخول
+    };
 
     
     
@@ -65,7 +65,7 @@ function Dashboard() {
     return (
         <div style={styles.dashboardContainer}>
             <header style={styles.header}>
-                <h2 style={{color: '#007bff'}}>Welcome, {auth.currentUser?.email}</h2>
+                <h2 style={{color: 'white'}}>Welcome, {auth.currentUser?.email}</h2>
                 <div>
                     <button onClick={() => setIsModalOpen(true)} style={styles.addButton}>
                         + Add New Course
@@ -92,18 +92,67 @@ function Dashboard() {
             <AddCourseModal 
                 isOpen={isModalOpen} 
                 onClose={() => setIsModalOpen(false)} 
-                // لا نحتاج لاستدعاء دالة تحديث يدوياً (onSnapshot يقوم بالعمل)
+                
                 onCourseAdded={() => {}} 
             />
         </div>
     );
 }
-
 const styles = {
-    dashboardContainer: { padding: '20px', maxWidth: '1200px', margin: '0 auto' },
-    header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px', borderBottom: '1px solid #ccc', paddingBottom: '10px' },
-    addButton: { padding: '10px 15px', backgroundColor: '#28a745', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', marginRight: '10px' },logoutButton: { padding: '10px 15px', backgroundColor: '#dc3545', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' },
-    coursesGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }
+    dashboardContainer: { 
+        padding: '20px', 
+       
+        margin: '0 auto',
+        backgroundImage: 'url("/pic.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        minHeight: '100vh',
+        boxSizing: 'border-box'
+    },
+    header: { 
+        display: 'flex', 
+        justifyContent: 'space-between', 
+        alignItems: 'center', 
+        marginBottom: '30px', 
+        borderBottom: '1px solid #ccc', 
+        paddingBottom: '10px',
+        flexWrap: 'wrap'
+    },
+    welcomeText: { 
+        color: '#0A2342',
+        fontSize: '24px',
+        marginBottom: '10px'
+    },
+    headerButtons: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '20px'
+    },
+    addButton: { 
+        padding: '10px 15px', 
+        backgroundColor: '#0A2342', 
+        color: 'white', 
+        border: 'none', 
+        borderRadius: '5px', 
+        cursor: 'pointer',
+        flex: '1 1 auto',
+        minWidth: '120px'
+    },
+    logoutButton: { 
+        padding: '10px 15px', 
+        backgroundColor: '#6293ceff', 
+        color: 'white', 
+        border: 'none',borderRadius: '5px', 
+        cursor: 'pointer',
+        flex: '1 1 auto',
+        minWidth: '120px'
+    },
+    coursesGrid: { 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', 
+        gap: '20px'
+    }
 };
 
 export default Dashboard;

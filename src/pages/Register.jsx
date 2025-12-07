@@ -35,7 +35,7 @@ function Register() {
     return (
         <div className="register-container" style={styles.container}>
             <div style={styles.formBox}>
-                <h2 style={styles.title}>Register New Account</h2>
+                <h2 style={styles.title}>Sign Up</h2>
                 
                 {error && <p style={styles.errorText}>{error}</p>}
 
@@ -52,7 +52,7 @@ function Register() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="University Email"
+                        placeholder="Email"
                         required
                         style={styles.input}
                     />
@@ -60,7 +60,7 @@ function Register() {
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Password (6+ characters)"
+                        placeholder="Password"
                         required
                         style={styles.input}
                     />
@@ -79,15 +79,81 @@ function Register() {
 }
 
 const styles = {
-    container: { display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', backgroundColor: '#f4f7f6' },
-    formBox: { padding: '40px', backgroundColor: 'white', borderRadius: '10px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', width: '350px', textAlign: 'center' },
-    title: { color: '#007bff', marginBottom: '20px' },
-    form: { display: 'flex', flexDirection: 'column' },
-    input: { padding: '10px', margin: '8px 0', borderRadius: '5px', border: '1px solid #ccc' },
-    button: { padding: '12px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', marginTop: '15px' },
-    linkText: { marginTop: '15px', fontSize: '14px' },
-    link: { color: '#007bff', textDecoration: 'none' },
-    errorText: { color: 'red', marginBottom: '10px' }
-};
+    container: { 
+        display: 'flex', 
+        justifyContent: 'center', 
+        alignItems: 'center',
+        height: '100vh', 
+        padding: '20px',
+        backgroundImage: 'url("/Loginbaskground.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+    },
 
+    formBox: { 
+        padding: '40px', 
+        backgroundColor: 'rgba(255, 255, 255, 0.92)', 
+        borderRadius: '16px', 
+        boxShadow: '0 4px 20px rgba(0,0,0,0.15)', 
+        width: '100%',
+        maxWidth: '360px', 
+        textAlign: 'center',
+        backdropFilter: 'blur(6px)'
+    },
+
+    title: { 
+        color: '#0A2342',
+        marginBottom: '20px',
+        fontWeight: '700',
+        fontSize: '26px'
+    },
+
+    form: { 
+        display: 'flex', 
+        flexDirection: 'column' 
+    },
+
+    input: { 
+        padding: '12px', 
+        margin: '10px 0', 
+        borderRadius: '8px', 
+        border: '1px solid #90B4E8', 
+        backgroundColor: '#F0F6FF',
+        fontSize: '15px',
+        width: '100%'
+    },
+
+    button: { 
+        padding: '12px', 
+        backgroundColor: '#0A2342',
+        color: 'white', 
+        border: 'none', 
+        borderRadius: '8px', 
+        cursor: 'pointer', 
+        marginTop: '20px',
+        fontSize: '16px',
+        transition: '0.3s',
+        width: '100%'
+    },
+
+    linkText: { 
+        marginTop: '18px', 
+        fontSize: '14px',
+        color: '#0A2342'
+    },
+
+    link: { 
+        color: '#0A2342',
+        textDecoration: 'none',
+        fontWeight: '600'
+    },
+
+    errorText: { 
+        color: 'red', 
+        marginBottom: '10px',
+        fontSize: '14px'
+    }
+};
 export default Register;
+

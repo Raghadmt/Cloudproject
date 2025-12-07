@@ -38,7 +38,7 @@ const styles = {
     },
     title: {
         fontSize: '1.4rem',
-        color: '#007bff',
+        color: '#041629ff',
         margin: '0 0 10px 0',
     },
     description: {
@@ -59,7 +59,7 @@ const styles = {
     },
     viewButton: {
         fontSize: '0.9rem',
-        color: '#28a745',
+        color: '#0b0a44ff',
         fontWeight: 'bold'
     }
 };

@@ -96,11 +96,11 @@ function AddCourseModal({ isOpen, onClose, onCourseAdded }) {
 const styles = {
     overlay: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 },
     modal: { backgroundColor: 'white', padding: '30px', borderRadius: '10px', width: '90%', maxWidth: '500px', boxShadow: '0 5px 15px rgba(0,0,0,0.3)' },
-    title: { borderBottom: '2px solid #007bff', paddingBottom: '10px', marginBottom: '20px' },
+    title: { borderBottom: '2px solid #061322ff', paddingBottom: '10px', marginBottom: '20px' },
     form: { display: 'flex', flexDirection: 'column' },
     input: { padding: '10px', margin: '8px 0', borderRadius: '5px', border: '1px solid #ccc', resize: 'none' },
     actions: { display: 'flex', justifyContent: 'flex-end', marginTop: '20px' },cancelButton: { padding: '10px 15px', marginRight: '10px', border: '1px solid #ccc', borderRadius: '5px', cursor: 'pointer', backgroundColor: '#eee' },
-    submitButton: { padding: '10px 15px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' },
+    submitButton: { padding: '10px 15px', backgroundColor: '#051322ff', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' },
     errorText: { color: 'red', marginBottom: '10px' }
 };
 
